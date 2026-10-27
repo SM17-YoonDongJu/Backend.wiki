@@ -1,5 +1,5 @@
 # Backend Wiki
-
+<br>
 <p align="center"><img src="images/home/banner.png" width="80%" alt="AI 손해사정 리포트 화면"></p>
 <p align="center"><sub>기획 단계에 그린 리포트 화면. 사용자가 받게 될 결과물이다.</sub></p>
 
