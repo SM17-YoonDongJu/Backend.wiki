@@ -12,7 +12,7 @@ AI 손해사정 플랫폼(팀 윤동주) 백엔드 위키다. 사용자가 사�
 - [프로젝트 개요](Project-Overview): 무엇을 왜 만드는지, 백엔드와 AI 워커의 경계
 - 사례 기록 20편: 아래 목록
 - [Kubernetes](Kubernetes) · [Kubernetes 런북](Kubernetes-Runbook): 비공개 매니페스트 레포 대신 구성과 운영 절차를 여기에 둔다
-- [결정 로그](Decision-Log) · [용어집](Glossary) · [짧은 트러블슈팅 모음](Troubleshooting-Index)
+- [결정 로그](Decision-Log) · [용어집](Glossary)
 
 ## 사례 기록
 
