@@ -40,4 +40,3 @@
 **레퍼런스**
 - [결정 로그](Decision-Log)
 - [용어집](Glossary)
-- [짧은 트러블슈팅 모음](Troubleshooting-Index)
