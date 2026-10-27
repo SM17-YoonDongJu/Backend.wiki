@@ -1,7 +1,7 @@
 # Backend Wiki
 <br>
-<p align="center"><img src="images/home/banner.png" width="80%" alt="AI 손해사정 리포트 화면"></p>
-<p align="center"><sub>기획 단계에 그린 리포트 화면. 사용자가 받게 될 결과물이다.</sub></p>
+<p align="center"><img src="images/home/banner.png" width="60%" alt="손해사정사 검수가 끝난 리포트 화면"></p>
+<p align="center"><sub>사용자가 받는 최종 리포트. AI 초안을 손해사정사가 검수해 쟁점별로 인정·수정·추가한 결과다(데모 데이터).</sub></p>
 
 AI 손해사정 플랫폼(팀 윤동주) 백엔드 위키다. 사용자가 사고 정보와 진단서를 올리면 AI가 보험금 리포트 초안을 만들고, 여러 손해사정사가 그 초안을 검수해 제안을 보낸다. 이 레포(Spring Boot)는 인증·회원, 리포트 접수와 OCR 트리거, 검수·제안·채팅, 알림을 맡는다.
 
