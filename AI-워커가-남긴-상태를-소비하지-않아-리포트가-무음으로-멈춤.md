@@ -4,7 +4,7 @@
 |---|---|
 | 상태 | 해결 (develop 반영. prod 반영은 9절 참고) |
 | 유형 | 버그 (무음 실패) |
-| 근거 | PR #247 · #248 · 이슈 #250 · PR #251 · Flyway V41~V43 · 관련 PR #249 (V43 번호 충돌) |
+| 근거 | PR #247 · #248 · 이슈 #250 · PR #251 · Flyway V41\~V43 · 관련 PR #249 (V43 번호 충돌) |
 | 영향 | OCR 확정 실패, 입력 가드레일 차단, OCR 품질 미달인 리포트의 사용자가 "처리 중" 화면만 보며 무기한 기다렸다. 알림도 없었다. 해당 리포트 건수와 기간은 기록 없음 |
 
 > 세 문장 요약: AI 워커는 분석 실패를 자기 실패 저널(`ai.ocr_job_failures`)에 남기거나 `reports.status`를 `BLOCKED`·`NEEDS_REUPLOAD`로 직접 바꿨지만, 백엔드는 그 신호를 읽지 않아 리포트가 이전 상태에 조용히 멈춰 있었다. 원인은 비동기 파이프라인의 실패 경로가 백엔드 계약에 들어 있지 않았다는 것이고, `reports.status`에는 DB 제약이 없어 백엔드가 모르는 값이 들어오면 오히려 조회가 500으로 깨질 수 있었다. 분석 상태를 매 조회마다 파생해 `GET /reports/{reportId}/analysis-status`와 목록·상세에 노출하고, 상태별 스윕 스케줄러가 리포트당 한 번 인앱 알림과 FCM 푸시를 보내도록 했다.
@@ -158,7 +158,7 @@ private Map<UUID, List<OcrJobFailureView>> terminalFailuresOrEmpty(List<UUID> ta
 
 | 항목 | 유형 | 상태 | 이슈 |
 |---|---|---|---|
-| prod 배포 시 순서 보장: 백엔드(V41~V43 포함) 먼저, 워커의 `NEEDS_REUPLOAD` 쓰기는 그 뒤 | 예방 | 진행 중 (`main` 미반영) | #250 |
+| prod 배포 시 순서 보장: 백엔드(V41\~V43 포함) 먼저, 워커의 `NEEDS_REUPLOAD` 쓰기는 그 뒤 | 예방 | 진행 중 (`main` 미반영) | #250 |
 | `ai.ocr_job_failures` SELECT 권한이 prod에도 적용됐는지 확인 | 완화 | 기록 없음 | PR #247 참고 |
 | 문서 단위 상세(`ai.ocr_results` 연동). `failed_documents`는 청구 단위 경우 외에는 빈 배열 | 개선 | 미착수 | 이슈 없음 |
 | 다중 인스턴스 전환 시 스윕러 동시 실행 대비(`@Version`·행 잠금) | 예방 | 보류 (단일 인스턴스 전제) | 이슈 없음 |

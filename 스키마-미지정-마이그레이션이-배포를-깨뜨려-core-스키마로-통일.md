@@ -48,7 +48,7 @@
 - **질문**: 왜 `V33`만 실패했나.
 - **가설**: 앱 DB 롤에 `public` `CREATE` 권한이 없어서다. `core`에는 권한이 있으니 `core`로 옮기면 된다.
 - **예측**: `public`에서 한 번 성공시킨 뒤 `core`로 옮기면 dev가 뜬다.
-- **실험**: 배포 시 임시로 `public` `CREATE`를 열어 V33·V34를 통과시키고 `V35`(`ALTER TABLE public.encryption_keys SET SCHEMA core`)로 옮겼다. 로컬에서 V1~V35를 새로 적용해 `encryption_keys`는 `core`, `flyway_schema_history`는 `public`에 남는 것을 확인했다(#224).
+- **실험**: 배포 시 임시로 `public` `CREATE`를 열어 V33·V34를 통과시키고 `V35`(`ALTER TABLE public.encryption_keys SET SCHEMA core`)로 옮겼다. 로컬에서 V1\~V35를 새로 적용해 `encryption_keys`는 `core`, `flyway_schema_history`는 `public`에 남는 것을 확인했다(#224).
 - **결과**: dev는 살아났다. 다만 함께 검토한 `default-schema: core`는 기존 `flyway_schema_history`(`public`)를 못 찾아 V1부터 전부 `core`에 중복 생성돼 폐기했다(#223 참고). 이때 `EncryptionKeyStore`는 "롤 `search_path`가 `core, public`이라 수정 불필요"로 두었는데, 이것이 뒤에 #243이 된다.
 
 ### 가설 2: `public`의 테이블은 `RENAME`할 수 없으니 아웃박스 테이블 리네임은 배포를 깨뜨린다 (틀림)
@@ -75,12 +75,12 @@
 - **가설**: 레포 마이그레이션은 `public`에 만들고, 운영은 `core`에 있다. 지금 굴러가는 건 롤 `search_path`가 `core` 우선이어서다.
 - **예측**: 빈 DB에 레포 마이그레이션만 적용하고 `search_path`가 `core, public`인 롤로 앱을 띄우면 테이블을 못 찾아 실패한다.
 - **실험**: dev·prod 실측과 로컬 재현(#242).
-  - dev·prod 모두 앱 테이블은 `core`, `public`에는 `flyway_schema_history`만 있다. dev 27개, prod 26개(V33~V39 미적용분 차이).
+  - dev·prod 모두 앱 테이블은 `core`, `public`에는 `flyway_schema_history`만 있다. dev 27개, prod 26개(V33\~V39 미적용분 차이).
   - 롤 `search_path`는 양쪽 다 `core, public`, 기동 로그는 `Default catalog/schema: <db>/core`.
   - Flyway는 `default-schema: public` 때문에 `public`을 앞에 둔 `search_path`로 마이그레이션을 실행한다.
   - 로컬 재현: 빈 DB → 테이블이 `public`에 생김 → 앱 기동 시 `missing table [adjuster_application_documents]`, 3회 모두 동일.
 - **결과**: 맞았다. 그리고 **권한이 열려 있는 쪽이 더 위험하다**는 것이 드러났다. prod(`t`)에서는 스키마 미지정 `CREATE TABLE`이 조용히 성공한 뒤 부팅 단계에서 죽고, dev(`f`)에서는 마이그레이션 단계에서 먼저 막힌다.
-- 같은 이슈에서 처음 적은 "prod 릴리즈에서 V33·V38이 권한에 막힌다"는 주장은 틀렸다고 정정했다. prod은 권한이 있고 대상 테이블도 `core`에 있어 V33~V39는 통과한다(#242 본문).
+- 같은 이슈에서 처음 적은 "prod 릴리즈에서 V33·V38이 권한에 막힌다"는 주장은 틀렸다고 정정했다. prod은 권한이 있고 대상 테이블도 `core`에 있어 V33\~V39는 통과한다(#242 본문).
 
 ### 가설 4: 원시 JDBC도 같은 롤 설정에 기대고 있다 (맞음)
 
@@ -108,7 +108,7 @@
 | Flyway `default-schema: core` | 신규 마이그레이션이 자동으로 `core`로 감 | 로컬 실측: 기존 이력(`public`)을 못 찾아 V1부터 `core`에 중복 생성(#223). 신규 환경에서 V33이 `core`에 만들어져 V35가 대상을 못 찾음(#246) | 아니오 |
 | 전부 `public`으로 되돌리기 | `core` 도입 전 상태로 단순화 | 운영 현실(`core`/`ai`/`corpus` 소유권 분리)과 반대 방향 | 아니오 (#244 후보) |
 | `hibernate.default_schema`만 지정 | Hibernate 쪽 해석은 고정됨 | 원시 JDBC(`EncryptionKeyStore`)는 여전히 롤 설정에 의존 | 아니오 |
-| `V40`으로 `public` 잔여 테이블·시퀀스를 `core`로 이관 + JDBC URL `currentSchema=core,public` | 모든 환경이 같은 배치. Hibernate와 원시 JDBC 둘 다 고정. `SET SCHEMA`는 대상 스키마 권한만 요구해 dev 통과. `core`가 없으면 `public`으로 폴백 | 완전히 빈 DB를 세울 때는 V1~V33이 `public`에 만들기 때문에 최초 1회 `public` `CREATE` 권한이 필요 | 예 (#246) |
+| `V40`으로 `public` 잔여 테이블·시퀀스를 `core`로 이관 + JDBC URL `currentSchema=core,public` | 모든 환경이 같은 배치. Hibernate와 원시 JDBC 둘 다 고정. `SET SCHEMA`는 대상 스키마 권한만 요구해 dev 통과. `core`가 없으면 `public`으로 폴백 | 완전히 빈 DB를 세울 때는 V1\~V33이 `public`에 만들기 때문에 최초 1회 `public` `CREATE` 권한이 필요 | 예 (#246) |
 
 아웃박스 테이블 리네임도 같은 맥락에서 보류했다. `core`로 옮긴 뒤 그 안에서 리네임하면 권한은 피하지만, 아웃박스 하나 때문에 배치를 건드리는 건 과하다고 봤다(#238). 이후 클래스명 정리로 오해 소지가 해소돼 테이블은 그대로 두기로 했다(#246).
 
@@ -140,14 +140,14 @@ END LOOP;
 
 | # | 시나리오 | 결과 |
 |---|---|---|
-| 1 | 신규 환경: 빈 DB → V1~V40, 롤에 `search_path` 설정 없음 | 기동 성공, `Default catalog/schema: <db>/core`, 최종 배치 `core` 28 / `public` 1. 같은 조건에서 변경 전에는 3회 모두 실패 |
-| 2 | prod 릴리즈 리허설: V32 + 테이블 `core` + `public` CREATE 있음 | V33~V40 적용 후 기동 성공 |
+| 1 | 신규 환경: 빈 DB → V1\~V40, 롤에 `search_path` 설정 없음 | 기동 성공, `Default catalog/schema: <db>/core`, 최종 배치 `core` 28 / `public` 1. 같은 조건에서 변경 전에는 3회 모두 실패 |
+| 2 | prod 릴리즈 리허설: V32 + 테이블 `core` + `public` CREATE 있음 | V33\~V40 적용 후 기동 성공 |
 | 3 | dev 조건: V39 + 테이블 `core` + `public` CREATE 없음 | V40 통과, 기동 성공 |
 | 4 | V40 멱등성 | 두 번 실행해도 안전 |
 
 자동 검사(PR #299)는 실제 입력 예시로 확인했다: `core.` 미명시 DDL 경고, `CREATE TABLE IF NOT EXISTS core.foo` 같은 형태에서 오탐 없음, 로컬 버전 중복 시 차단.
 
-prod 반영 상태: 2026-10-27 기준 `main`의 마지막 태그는 `v1.0.1`(2026-08-08)이고 PR #246 커밋은 `main`에 들어가지 않았다. prod에서 V33~V40을 실제로 적용한 결과는 측정하지 않음. 계획은 시나리오 2(리허설)와 같은 순서로 적용한 뒤 #245로 권한을 회수하는 것이다.
+prod 반영 상태: 2026-10-27 기준 `main`의 마지막 태그는 `v1.0.1`(2026-08-08)이고 PR #246 커밋은 `main`에 들어가지 않았다. prod에서 V33\~V40을 실제로 적용한 결과는 측정하지 않음. 계획은 시나리오 2(리허설)와 같은 순서로 적용한 뒤 #245로 권한을 회수하는 것이다.
 
 ## 8. 회고
 

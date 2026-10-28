@@ -312,7 +312,7 @@ management:
 
 Notion 팀 문서(비공개)
 
-- k8s (전환 단계 Phase 0~8)
+- k8s (전환 단계 Phase 0\~8)
 - k8s 현재 상태
 - k3s 결정 이유 / kubeadm
 - CNI 변경 / Cilium

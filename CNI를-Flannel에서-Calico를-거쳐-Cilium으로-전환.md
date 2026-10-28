@@ -51,7 +51,7 @@
 
 - **예측**: 에이전트·Hubble 메트릭이 모든 노드에서 수집되고, 외부 경로와 NetworkPolicy가 그대로 동작한다.
 - **실험과 결과(PR #333)**:
-  - 중앙 Prometheus에서 `cilium-agent`·`hubble-metrics` 잡이 두 노드 모두 up=1이었다. 워커 쪽은 처음엔 수집되지 않았고, 메트릭 포트(9962~9965)를 보안그룹에 연 뒤 해소됐다.
+  - 중앙 Prometheus에서 `cilium-agent`·`hubble-metrics` 잡이 두 노드 모두 up=1이었다. 워커 쪽은 처음엔 수집되지 않았고, 메트릭 포트(9962\~9965)를 보안그룹에 연 뒤 해소됐다.
   - `hubble_flows_processed_total`이 약 38/s로 들어왔다.
   - dev API `/v3/api-docs` 200, Traefik NodePort 경로, Redis NetworkPolicy가 동작했다.
 
@@ -94,7 +94,7 @@
 |---|---|---|---|
 | Flannel 유지 | k3s 때와 같은 VXLAN이라 보안그룹을 그대로 쓴다 | NetworkPolicy를 무시한다 | 대체(09-30) |
 | Calico(eBPF 데이터플레인) | NetworkPolicy를 지원한다 | 플로우 단위 관측이 부족하다. Typha 포트 등 보안그룹 추가가 필요하다 | 대체(10-04) |
-| Cilium(eBPF, kube-proxy 대체) | NetworkPolicy와 Hubble 플로우 관측을 함께 얻는다 | 헬스체크(4240)·Hubble(4244)·메트릭(9962~9965) 포트를 새로 열어야 한다 | **채택** |
+| Cilium(eBPF, kube-proxy 대체) | NetworkPolicy와 Hubble 플로우 관측을 함께 얻는다 | 헬스체크(4240)·Hubble(4244)·메트릭(9962\~9965) 포트를 새로 열어야 한다 | **채택** |
 
 kube-proxy DaemonSet은 지우지 않고 스케줄만 막았다. Cilium을 되돌려야 할 때 한 줄로 되살리기 위해서다.
 
@@ -102,7 +102,7 @@ kube-proxy DaemonSet은 지우지 않고 스케줄만 막았다. Cilium을 되�
 
 | 변경 | 설명 |
 |---|---|
-| 클러스터 작업(레포 밖) | Cilium 1.20.2, `kubeProxyReplacement`, VXLAN. 보안그룹은 VXLAN 8472를 재활용하고 4240·4244·9962~9965를 추가. Calico CRD 31종 정리 |
+| 클러스터 작업(레포 밖) | Cilium 1.20.2, `kubeProxyReplacement`, VXLAN. 보안그룹은 VXLAN 8472를 재활용하고 4240·4244·9962\~9965를 추가. Calico CRD 31종 정리 |
 | operator toleration | `NetworkUnavailable` taint를 견디도록 추가 |
 | 워커 커널 | 커널 재설치와 initramfs 재생성 후 재부팅 |
 | PR #333 | Cilium 에이전트·Hubble 메트릭·네트워크 개요 대시보드 3종, `CiliumAgentDown`(critical)·`HubbleDropsHigh`(warning) 알림 룰 추가. Hubble 메트릭에서 IP 라벨은 뺌(중앙 Prometheus 메모리 512m 대비 카디널리티 부담) |
