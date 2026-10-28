@@ -186,4 +186,4 @@ prod 반영 상태: 2026-10-27 기준 `main`의 마지막 태그는 `v1.0.1`(202
 - 커밋 `368994c`(V33 추가), `a0c1e66`(V35), `6ffff8d`(V40 + `currentSchema`)
 - 레포 문서 "데이터베이스와 마이그레이션"(스키마 분리, Flyway 규칙, 권한 매트릭스)
 - 팀 내부 Notion "Prod DB 스키마 분리 — core / ai / corpus" (이 사례를 쓰며 원문을 다시 확인하지는 못했다)
-- 관련 위키: [결정 로그](Decision-Log), [트러블슈팅 색인](Troubleshooting-Index)
+- 관련 위키: [결정 로그](Decision-Log)

@@ -127,6 +127,6 @@ public void withdraw(UUID userId, HttpServletResponse response) {
 - 이슈 #70, PR #97(커밋 `c0e436d`, `a13f81e`, `9ee9aea`), PR #95, PR #102, PR #181, PR #226
 - 개발 블로그 정리 글 "회원 탈퇴 하나 구현하다 트랜잭션 아웃박스까지 간 이야기"(2026-07-11)
 - 레포 문서 "비동기 처리와 트랜잭셔널 아웃박스", "인증과 인가"(로그아웃과 블랙리스트 절)
-- [결정 로그](Decision-Log) D-026, D-033, D-034, [트러블슈팅 색인](Troubleshooting-Index)
+- [결정 로그](Decision-Log) D-026, D-033, D-034
 
 **이후 변경**: 이 기록 당시 아웃박스는 탈퇴 후처리 하나였다. 지금은 Apple 토큰 폐기(`APPLE_REVOKE`)가 같은 테이블에 추가됐고, OCR 트리거용 아웃박스(`kafka_outbox_events`, SQS 발행)가 별도로 함께 돈다. 탈퇴 원장은 PR #102에서 제거됐다.

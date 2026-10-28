@@ -149,5 +149,5 @@ curl -s localhost:8081/metrics | grep -o 'name="/*<컨테이너 접두어>[a-z0-
 ## 참고
 
 - 이슈 #88 · PR #138 · PR #153 · 이슈 #257
-- [Kubernetes](Kubernetes) · [Troubleshooting-Index](Troubleshooting-Index) · [Decision-Log](Decision-Log)
+- [Kubernetes](Kubernetes) · [Decision-Log](Decision-Log)
 - 이후 변경: dev 백엔드가 Kubernetes로 이주한 뒤 별도 cAdvisor 컨테이너는 없다. 컨테이너 지표는 kubelet에 내장된 cAdvisor를 kube-prometheus-stack이 수집하고(이슈 #328), 구 docker 호스트용 Cadvisor 대시보드(14282)는 No data로 은퇴했다.

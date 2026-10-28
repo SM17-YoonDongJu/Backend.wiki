@@ -151,6 +151,6 @@
 - 이슈 #207, #208, #239, #240, #241, #265 / PR #40, #66, #96, #134, #205, #206, #213, #216, #238, #252, #283
 - 개발 블로그 정리 글 "EC2에 Kafka를 띄우다가 Timed out waiting to send the call을 만난 이유"(2026-06-16), "AWS MSK로 비동기 연결하기"(2026-06-20)
 - 레포 문서 "비동기 처리와 트랜잭셔널 아웃박스"(브로커가 바뀌어 온 길, 런북)
-- [결정 로그](Decision-Log) D-036 ~ D-040, [트러블슈팅 색인](Troubleshooting-Index)
+- [결정 로그](Decision-Log) D-036 ~ D-040
 
 **이후 변경**: 이 기록 당시 dev 백엔드는 docker compose로 배포했다. 지금은 Kubernetes로 배포하고, SQS는 클러스터에 올리지 않고 관리형으로 둔다([Kubernetes](Kubernetes)).

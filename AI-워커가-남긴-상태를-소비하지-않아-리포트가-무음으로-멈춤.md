@@ -170,4 +170,4 @@ private Map<UUID, List<OcrJobFailureView>> terminalFailuresOrEmpty(List<UUID> ta
 - 커밋 `23da35d`, `eaf733f`, `9a94476`, `e8f45a2`
 - `src/main/resources/db/migration/V41__reports_analysis_failure_notified_at.sql`, `V42__reports_blocked_notified_at.sql`, `V43__reports_needs_reupload_notified_at.sql`
 - 레포 문서 "API 설계 노트"(분석 처리 상태 노출), "비동기와 아웃박스"(알림 스윕, 배포 순서), "데이터베이스와 마이그레이션"(번호 충돌 규칙)
-- 관련 위키: [결정 로그](Decision-Log), [트러블슈팅 색인](Troubleshooting-Index), [스키마 미지정 마이그레이션이 배포를 깨뜨려 core 스키마로 통일](스키마-미지정-마이그레이션이-배포를-깨뜨려-core-스키마로-통일)
+- 관련 위키: [결정 로그](Decision-Log), [스키마 미지정 마이그레이션이 배포를 깨뜨려 core 스키마로 통일](스키마-미지정-마이그레이션이-배포를-깨뜨려-core-스키마로-통일)

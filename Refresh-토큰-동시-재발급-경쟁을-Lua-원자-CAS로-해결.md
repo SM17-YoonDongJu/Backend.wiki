@@ -132,6 +132,6 @@ redis.call('DEL', KEYS[1]) return 0                     -- MISMATCH
 - 이슈 #68, PR #95, 커밋 `05a3eaa`(초안), `32f61b2`(Lua CAS 전환)
 - 개발 블로그 정리 글 "HttpOnly 쿠키 기반 소셜 로그인, 왜 이렇게 짰나 (JWT + OAuth2 + RTR)" (2026-07-10)
 - 레포 문서 "인증과 인가"(Refresh Token Rotation과 Lua CAS 절)
-- [결정 로그](Decision-Log) D-025, [트러블슈팅 색인](Troubleshooting-Index)
+- [결정 로그](Decision-Log) D-025
 
 **이후 변경**: 이 기록 당시 `JwtFilter`는 `access_token` 쿠키를 읽되 `Authorization: Bearer` 헤더도 폴백으로 받았다. 2026-07-26 PR #169에서 헤더 경로를 지워 지금은 쿠키로만 인증한다. 프론트가 문서를 보고 인증 방식을 헤더로 오해한 일이 계기였고, RTR과는 별개의 변경이다.

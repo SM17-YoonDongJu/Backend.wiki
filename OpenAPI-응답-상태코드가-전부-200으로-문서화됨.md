@@ -109,4 +109,4 @@
 - 이슈 #320 / PR #321 / 커밋 `53a54e1`
 - 레포 문서 "API 설계 노트"의 "ResponseEntity를 걷어내고 @ResponseStatus로"
 - 같은 결의 문서 드리프트: [OpenAPI 프로퍼티명이 camelCase로 문서화돼 실제 응답과 어긋남](OpenAPI-프로퍼티명이-camelCase로-문서화돼-실제-응답과-어긋남)
-- 관련 위키: [결정 로그](Decision-Log), [트러블슈팅 색인](Troubleshooting-Index)
+- 관련 위키: [결정 로그](Decision-Log)

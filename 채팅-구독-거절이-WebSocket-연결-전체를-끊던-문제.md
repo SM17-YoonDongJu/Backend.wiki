@@ -174,5 +174,5 @@ return subscribeRejectionFrame(clientAccessor, businessEx.getErrorCode()); // ER
 - 코드: `global/security/ChatStompErrorHandler.java`, `global/security/ChatSubscribeInterceptor.java`, `global/config/WebSocketConfig.java`
 - 테스트: `ChatStompErrorHandlerTest`, `ChatStompSubscribeRejectionIntegrationTest`
 - [결정 로그](Decision-Log) D-046
-- 채팅(레포 문서), 부하테스트(레포 문서), [트러블슈팅 모음](Troubleshooting-Index)
+- 채팅(레포 문서), 부하테스트(레포 문서)
 - 팀 Notion "부하테스트" > "결과 분석" > "9/13"

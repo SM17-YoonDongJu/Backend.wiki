@@ -321,4 +321,4 @@ Notion 팀 문서(비공개)
 - GPU / GPU 트러블 슈팅
 - ArgoCD / secret manager - ESO
 
-관련 위키: [Kubernetes 런북](Kubernetes-Runbook) · [Troubleshooting-Index](Troubleshooting-Index) · [결정 로그](Decision-Log)
+관련 위키: [Kubernetes 런북](Kubernetes-Runbook) · [결정 로그](Decision-Log)

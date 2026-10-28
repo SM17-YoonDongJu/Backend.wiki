@@ -84,7 +84,7 @@ UI는 외부에 노출하지 않고 SSM 포트포워딩으로만 연다. OutOfSy
 
 ## 증상별 대응
 
-겪은 문제 중 다시 만날 가능성이 높은 것만 추렸다. 전체 목록은 [Troubleshooting-Index](Troubleshooting-Index)에 있다. 장애에서 나온 항목은 끝에 사례 기록 링크를 단다.
+겪은 문제 중 다시 만날 가능성이 높은 것만 추렸다. 장애에서 나온 항목은 끝에 사례 기록 링크를 단다.
 
 > [!NOTE]
 > Calico를 쓰던 시기의 항목은 지금 CNI(Cilium)에서는 그대로 재현되지 않는다. 그래도 CNI를 다시 바꿀 때 같은 유형으로 돌아올 수 있어서 남겨 두었다.
@@ -183,4 +183,4 @@ UI는 외부에 노출하지 않고 SSM 포트포워딩으로만 연다. OutOfSy
 - [GitHub App 키를 지워 dev 배포가 멈추고 조직 시크릿으로 통합](GitHub-App-키를-지워-dev-배포가-멈추고-조직-시크릿으로-통합): 매니페스트 태그 커밋 단계 실패로 새 배포가 안 보일 때
 - [배포는 초록불인데 컨테이너가 계속 재시작되던 일](배포는-초록불인데-컨테이너가-계속-재시작되던-일): `app.commit` 배포 확인을 넣은 경위
 
-관련 위키: [Kubernetes](Kubernetes) · [Troubleshooting-Index](Troubleshooting-Index)
+관련 위키: [Kubernetes](Kubernetes)

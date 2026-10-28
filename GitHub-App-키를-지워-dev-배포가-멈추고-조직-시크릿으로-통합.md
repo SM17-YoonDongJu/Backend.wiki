@@ -129,4 +129,4 @@ Failed to create token for "<비공개 매니페스트 레포>" (attempt 1): A J
 - PR #340: dev 배포를 매니페스트 태그 커밋 방식으로 전환
 - PR #342: 토큰 입력을 `client-id`로 교체
 - PR #344: 이번에 반영이 막힌 변경(모니터링 경로 필터 수정)
-- [Kubernetes](Kubernetes) · [Kubernetes 런북](Kubernetes-Runbook) · [Troubleshooting-Index](Troubleshooting-Index)
+- [Kubernetes](Kubernetes) · [Kubernetes 런북](Kubernetes-Runbook)

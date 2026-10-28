@@ -149,5 +149,5 @@ implementation 'io.opentelemetry:opentelemetry-exporter-otlp'   // 없으면 exp
 
 - PR #156, #158, #162, #163, #164, #166, #168 · PR #311 · 이슈 #261
 - 커밋 `07823cb`(프로퍼티명) · `c9f06c4`(브리지) · `a3dd4a0`(커스터마이저 제거)
-- [Decision-Log](Decision-Log) · [Troubleshooting-Index](Troubleshooting-Index)
+- [Decision-Log](Decision-Log)
 - 이후 변경: 관측 스택은 별도 모니터링 인스턴스로 옮겨졌고(PR #218), 보존 기간은 3일로 줄었다(PR #295). 슬로우쿼리 관측(PR #325)이 JDBC 쿼리 스팬을 HTTP 스팬 아래에 단다.

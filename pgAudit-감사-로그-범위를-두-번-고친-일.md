@@ -133,5 +133,5 @@ aws rds modify-db-parameter-group \
 
 - 당시 작업 회고(2026-08-05)
 - 이슈 #221 (PII 컬럼 암호화)
-- [Decision-Log](Decision-Log) · [Troubleshooting-Index](Troubleshooting-Index)
+- [Decision-Log](Decision-Log)
 - 이후 변경: 회고 작성 뒤 앱 테이블이 `core` 스키마로 옮겨졌다(이슈 #223, V40). 테이블을 다른 스키마로 옮겨도 GRANT는 함께 따라가지만, 지금 테이블에 당시 GRANT가 붙어 있는지 다시 확인한 기록은 없다.

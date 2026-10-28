@@ -118,4 +118,4 @@ public void alignSpringdocSchemaNamingWithSnakeCase() {
 - PR #247, #248 / 커밋 `5412d08`, `7b80cb4`, `1f048b3`
 - 레포 문서 "API 설계 노트"의 "OpenAPI 문서가 camelCase로 나가던 문제"
 - 같은 시기 비슷한 결의 문서 드리프트: [OpenAPI 응답 상태코드가 전부 200으로 문서화됨](OpenAPI-응답-상태코드가-전부-200으로-문서화됨)
-- 관련 위키: [결정 로그](Decision-Log), [트러블슈팅 색인](Troubleshooting-Index)
+- 관련 위키: [결정 로그](Decision-Log)
