@@ -1,8 +1,6 @@
 **[Home](Home)**
 
 - [프로젝트 개요](Project-Overview)
-- [리포트 생성(POST)](Report-Create)
-- [리포트 조회(GET)](Report-Read)
 - [위키 작성 가이드](Wiki-Guide)
 
 **성능 · 부하테스트**
@@ -20,6 +18,8 @@
 - [리포트 무음 정지](AI-워커가-남긴-상태를-소비하지-않아-리포트가-무음으로-멈춤)
 - [OpenAPI camelCase 드리프트](OpenAPI-프로퍼티명이-camelCase로-문서화돼-실제-응답과-어긋남)
 - [OpenAPI 상태코드 드리프트](OpenAPI-응답-상태코드가-전부-200으로-문서화됨)
+- [리포트 생성(POST)](Report-Create)
+- [리포트 조회(GET)](Report-Read)
 
 **인증 · 메시징**
 - [RTR 동시 재발급](Refresh-토큰-동시-재발급-경쟁을-Lua-원자-CAS로-해결)
