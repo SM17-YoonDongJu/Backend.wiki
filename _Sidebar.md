@@ -1,7 +1,8 @@
 **[Home](Home)**
 
 - [프로젝트 개요](Project-Overview)
-- [리포트 생성·조회 구성](Report-Pipeline)
+- [리포트 생성(POST)](Report-Create)
+- [리포트 조회(GET)](Report-Read)
 - [위키 작성 가이드](Wiki-Guide)
 
 **성능 · 부하테스트**
