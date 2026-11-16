@@ -10,6 +10,7 @@ AI 손해사정 플랫폼(팀 윤동주) 백엔드 위키다. 사용자가 사�
 위키에는 **코드를 읽어도 알 수 없는 것**을 남긴다. 무엇이 문제였고, 무엇을 재고 비교했고, 그래서 무엇을 바꿨는지다. 쓰는 방법은 [위키 작성 가이드](Wiki-Guide)에 있다.
 
 - [프로젝트 개요](Project-Overview): 무엇을 왜 만드는지, 백엔드와 AI 워커의 경계
+- [리포트 생성·조회 구성](Report-Pipeline): POST /reports부터 분석 상태 판정까지 왜 이렇게 짰는지
 - 사례 기록 24편: 아래 목록
 - [Kubernetes](Kubernetes) · [Kubernetes 런북](Kubernetes-Runbook): 비공개 매니페스트 레포 대신 구성과 운영 절차를 여기에 둔다
 - [결정 로그](Decision-Log) · [용어집](Glossary)
